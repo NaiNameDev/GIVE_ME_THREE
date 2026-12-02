@@ -1,0 +1,3 @@
+/home/abobus1337/two_stage_detector/build/CMakeFiles/detector.dir
+/home/abobus1337/two_stage_detector/build/CMakeFiles/edit_cache.dir
+/home/abobus1337/two_stage_detector/build/CMakeFiles/rebuild_cache.dir

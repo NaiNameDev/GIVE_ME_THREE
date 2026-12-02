@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(TwoStageDetector CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(OpenCV 5 REQUIRED)
+message(STATUS "OpenCV ${OpenCV_VERSION}")
+add_executable(detector main.cpp)
+target_link_libraries(detector PRIVATE ${OpenCV_LIBS})

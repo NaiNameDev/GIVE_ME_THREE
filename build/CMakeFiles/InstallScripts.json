@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/abobus1337/two_stage_detector/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
