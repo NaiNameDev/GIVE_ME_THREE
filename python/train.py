@@ -1,14 +1,8 @@
-"""
-Обучение CNN (mask / no_mask) + экспорт в ONNX (opset=12).
-Совместимо с Python 3.14 (multiprocessing start method = fork).
-"""
 import os
 import sys
 import json
 import multiprocessing
 
-# --- КРИТИЧНО для Python 3.14: вернуть fork вместо forkserver ---
-# Иначе DataLoader(num_workers>0) падает с RuntimeError / ConnectionResetError.
 multiprocessing.set_start_method("fork", force=True)
 
 import torch
@@ -21,22 +15,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-# ---------------- Конфигурация ----------------
-DATA_DIR   = "dataset"
-MODEL_OUT  = "models/model.onnx"
-PLOT_OUT   = "models/training_curves.png"
-BEST_PT    = "models/best.pt"
-IMG_SIZE   = 224
-BATCH      = 32
-EPOCHS     = 20
-LR         = 1e-3
-NUM_WORKERS = 0          # 0 = без дочерних процессов, максимально надёжно
-CLASSES    = ["mask", "no_mask"]   # порядок ВАЖЕН, C++ читает из meta.json
+DATA_DIR = "dataset"
+MODEL_OUT = "models/model.onnx"
+PLOT_OUT = "models/training_curves.png"
+BEST_PT = "models/best.pt"
+IMG_SIZE = 224
+BATCH = 32
+EPOCHS = 20
+LR = 1e-3
+NUM_WORKERS = 0
+CLASSES = ["mask", "no_mask"]
 
 
-# ---------------- Модель ----------------
 class SmallCNN(nn.Module):
-    """3 свёрточных блока (Conv→BN→ReLU→Pool) + Dropout + FC."""
     def __init__(self, n_classes=2):
         super().__init__()
         self.block1 = nn.Sequential(
@@ -61,42 +52,35 @@ class SmallCNN(nn.Module):
         return self.fc(x)
 
 
-# ---------------- Вспомогательное: проверка датасета ----------------
 def check_dataset():
     for split in ("train", "val"):
         for cls in CLASSES:
             p = os.path.join(DATA_DIR, split, cls)
             if not os.path.isdir(p):
-                sys.exit(f"!!! Нет папки: {p}\n"
-                         f"    Сначала соберите датасет:\n"
-                         f"    python python/collect_dataset.py --class {cls} --count 300\n"
-                         f"    python python/split_dataset.py")
+                sys.exit(f"!!! cant find data in dataset direcotry!!")
             n = len([f for f in os.listdir(p)
                      if f.lower().endswith((".jpg", ".jpeg", ".png"))])
-            print(f"  {split}/{cls}: {n} изображений")
+            print(f"  {split}/{cls}: {n} images")
             if n == 0:
-                sys.exit(f"!!! Пустая папка: {p}")
+                sys.exit(f"!!! no images in {p}")
 
 
-# ---------------- Основная функция ----------------
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
 
-    print("Проверка датасета:")
     check_dataset()
 
-    # ---------------- Аугментация (по ТЗ) ----------------
     train_tf = transforms.Compose([
-        transforms.RandomRotation(15),                                 # ±15°
+        transforms.RandomRotation(15),                                 
         transforms.RandomAffine(degrees=0, translate=(0.1, 0.1),
-                                scale=(0.9, 1.1)),                     # сдвиг 10%, масштаб
+                                scale=(0.9, 1.1)),                     
         transforms.RandomHorizontalFlip(),
-        transforms.ColorJitter(brightness=0.2, contrast=0.2),          # яркость
+        transforms.ColorJitter(brightness=0.2, contrast=0.2),          
         transforms.Resize((IMG_SIZE, IMG_SIZE)),
         transforms.ToTensor(),
         transforms.Normalize([0.485, 0.456, 0.406],
-                             [0.229, 0.224, 0.225]),                   # ImageNet mean/std
+                             [0.229, 0.224, 0.225]),                   
     ])
     val_tf = transforms.Compose([
         transforms.Resize((IMG_SIZE, IMG_SIZE)),
@@ -109,9 +93,7 @@ def main():
     val_ds   = datasets.ImageFolder(os.path.join(DATA_DIR, "val"),   val_tf)
 
     if train_ds.classes != CLASSES:
-        sys.exit(f"!!! Порядок классов {train_ds.classes} != {CLASSES}.\n"
-                 f"    ImageFolder сортирует по алфавиту: 'mask' < 'no_mask' — OK.\n"
-                 f"    Если папки названы иначе — переименуйте или поменяйте CLASSES.")
+        sys.exit(f"!!! {train_ds.classes} != {CLASSES}.\n")
 
     train_ld = DataLoader(train_ds, batch_size=BATCH, shuffle=True,
                           num_workers=NUM_WORKERS)
@@ -120,7 +102,6 @@ def main():
 
     print(f"train: {len(train_ds)}, val: {len(val_ds)}")
 
-    # ---------------- Модель / оптимизатор ----------------
     model = SmallCNN(len(CLASSES)).to(device)
     opt   = torch.optim.Adam(model.parameters(), lr=LR)
     crit  = nn.CrossEntropyLoss()
@@ -136,7 +117,6 @@ def main():
                 total   += yb.numel()
         return correct / max(total, 1)
 
-    # ---------------- Обучение ----------------
     hist = {"train_loss": [], "train_acc": [], "val_acc": []}
     best_acc = 0.0
 
@@ -169,7 +149,6 @@ def main():
             best_acc = va_acc
             torch.save(model.state_dict(), BEST_PT)
 
-    # ---------------- Графики ----------------
     fig, ax = plt.subplots(1, 2, figsize=(10, 4))
     ax[0].plot(hist["train_loss"], marker="o")
     ax[0].set_title("Loss"); ax[0].set_xlabel("epoch"); ax[0].grid(True)
@@ -179,15 +158,10 @@ def main():
     ax[1].legend(); ax[1].grid(True)
     plt.tight_layout()
     plt.savefig(PLOT_OUT, dpi=120)
-    print(f"Графики: {PLOT_OUT}")
+    print(f"train img: {PLOT_OUT}")
 
-    if best_acc < 0.85:
-        print(f"!!! ВНИМАНИЕ: best val_acc={best_acc:.3f} < 0.85. "
-              f"Соберите больше данных / разнообразнее.")
-    else:
-        print(f"OK: best val_acc={best_acc:.3f} >= 0.85")
+    print(f"best val_acc={best_acc:.3f}")
 
-    # ---------------- Экспорт ONNX ----------------
     model.load_state_dict(torch.load(BEST_PT, map_location=device))
     model.eval()
     dummy = torch.randn(1, 3, IMG_SIZE, IMG_SIZE).to(device)
@@ -196,7 +170,7 @@ def main():
         model, dummy, MODEL_OUT,
         input_names=["input"],
         output_names=["output"],
-        opset_version=12,                          # совместимо с OpenCV DNN
+        opset_version=12,
         dynamic_axes={"input": {0: "batch"}},
         do_constant_folding=True,
     )
@@ -210,9 +184,8 @@ def main():
             "val_accuracy": round(best_acc, 4),
         }, f, indent=2)
 
-    print(f"OK. Модель: {MODEL_OUT}")
-    print(f"OK. Метаданные: models/meta.json")
-
+    print(f"OK. model: {MODEL_OUT}")
+    print(f"OK. data: models/meta.json")
 
 if __name__ == "__main__":
     main()
