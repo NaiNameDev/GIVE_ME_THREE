@@ -34,23 +34,23 @@ pip install --user torch torchvision onnx onnxruntime numpy matplotlib opencv-py
 sudo pacman -S python-onnxscript
 ```
 
-# 1. Датасет: по 300 кадров на класс (SPACE — сохранить, ESC — выход)
+1. Датасет: по 300 кадров на класс (SPACE — сохранить, ESC — выход)
 ```
 python python/collect_dataset.py --class mask    --count 300
 python python/collect_dataset.py --class no_mask --count 300
 ```
 
-# 2. Разделить 80/20
+2. Разделить 80/20
 ```
 python python/split_dataset.py
 ```
 
-# 3. Обучение
+3. Обучение
 ```
 python python/train.py
 ```
 
-# 4. Запустить (из корня проекта!)
+4. Запустить (из корня проекта!)
 ```
 ./build/detector models/model.onnx models/meta.json
 ```
