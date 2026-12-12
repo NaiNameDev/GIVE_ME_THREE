@@ -33,6 +33,7 @@ pip install --user torch torchvision onnx onnxruntime numpy matplotlib opencv-py
 # если экспорт ругается на onnxscript:
 sudo pacman -S python-onnxscript
 ```
+## Запуск
 
 1. Датасет: по 300 кадров на класс (SPACE — сохранить, ESC — выход)
 ```
@@ -54,4 +55,4 @@ python python/train.py
 ```
 ./build/detector models/model.onnx models/meta.json
 ```
-# R — запись ROI в demo/roi.avi + индикатор REC, ESC — выход
+R — запись ROI в demo/roi.avi + индикатор REC, ESC — выход
