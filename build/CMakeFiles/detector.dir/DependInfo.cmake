@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/abobus1337/two_stage_detector/cpp/main.cpp" "CMakeFiles/detector.dir/main.cpp.o" "gcc" "CMakeFiles/detector.dir/main.cpp.o.d"
+  "/home/velenok/codeProjs/GIVE_ME_THREE/cpp/main.cpp" "CMakeFiles/detector.dir/main.cpp.o" "gcc" "CMakeFiles/detector.dir/main.cpp.o.d"
   "" "detector" "gcc" "CMakeFiles/detector.dir/link.d"
   )
 

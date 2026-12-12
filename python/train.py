@@ -109,13 +109,15 @@ def main():
     def evaluate():
         model.eval()
         correct = total = 0
-        with torch.no_grad():
+        
+		with torch.no_grad():
             for xb, yb in val_ld:
                 xb, yb = xb.to(device), yb.to(device)
                 pred = model(xb).argmax(1)
                 correct += (pred == yb).sum().item()
                 total   += yb.numel()
-        return correct / max(total, 1)
+        
+		return correct / max(total, 1)
 
     hist = {"train_loss": [], "train_acc": [], "val_acc": []}
     best_acc = 0.0
@@ -150,13 +152,15 @@ def main():
             torch.save(model.state_dict(), BEST_PT)
 
     fig, ax = plt.subplots(1, 2, figsize=(10, 4))
-    ax[0].plot(hist["train_loss"], marker="o")
+    
+	ax[0].plot(hist["train_loss"], marker="o")
     ax[0].set_title("Loss"); ax[0].set_xlabel("epoch"); ax[0].grid(True)
     ax[1].plot(hist["train_acc"], marker="o", label="train")
     ax[1].plot(hist["val_acc"],   marker="o", label="val")
     ax[1].set_title("Accuracy"); ax[1].set_xlabel("epoch")
     ax[1].legend(); ax[1].grid(True)
-    plt.tight_layout()
+    
+	plt.tight_layout()
     plt.savefig(PLOT_OUT, dpi=120)
     print(f"train img: {PLOT_OUT}")
 

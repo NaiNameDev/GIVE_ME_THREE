@@ -1,5 +1,5 @@
 CMakeFiles/detector.dir/main.cpp.o: \
- /home/abobus1337/two_stage_detector/cpp/main.cpp \
+ /home/velenok/codeProjs/GIVE_ME_THREE/cpp/main.cpp \
  /usr/include/stdc-predef.h /usr/include/opencv5/opencv2/opencv.hpp \
  /usr/include/opencv5/opencv2/opencv_modules.hpp \
  /usr/include/opencv5/opencv2/core.hpp \
@@ -200,19 +200,13 @@ CMakeFiles/detector.dir/main.cpp.o: \
  /usr/include/opencv5/opencv2/core/mat.hpp \
  /usr/include/opencv5/opencv2/core/bufferpool.hpp \
  /usr/include/c++/16/array /usr/include/c++/16/compare \
- /usr/include/c++/16/functional /usr/include/c++/16/bits/std_function.h \
- /usr/include/c++/16/bits/functexcept.h /usr/include/c++/16/unordered_map \
- /usr/include/c++/16/bits/unordered_map.h \
- /usr/include/c++/16/bits/hashtable.h \
- /usr/include/c++/16/bits/hashtable_policy.h \
- /usr/include/c++/16/bits/enable_special_members.h \
- /usr/include/c++/16/bits/node_handle.h \
  /usr/include/opencv5/opencv2/core/mat.inl.hpp \
  /usr/include/opencv5/opencv2/core/persistence.hpp \
  /usr/include/opencv5/opencv2/core/operations.hpp \
  /usr/include/c++/16/ostream /usr/include/c++/16/bits/ostream.h \
  /usr/include/c++/16/ios /usr/include/c++/16/bits/ios_base.h \
  /usr/include/c++/16/bits/locale_classes.h \
+ /usr/include/c++/16/bits/functexcept.h \
  /usr/include/c++/16/bits/locale_classes.tcc \
  /usr/include/c++/16/system_error \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/error_constants.h \
@@ -233,7 +227,14 @@ CMakeFiles/detector.dir/main.cpp.o: \
  /usr/include/c++/16/complex /usr/include/c++/16/sstream \
  /usr/include/c++/16/istream /usr/include/c++/16/bits/istream.tcc \
  /usr/include/c++/16/bits/sstream.tcc \
- /usr/include/opencv5/opencv2/core/utility.hpp /usr/include/c++/16/mutex \
+ /usr/include/opencv5/opencv2/core/utility.hpp \
+ /usr/include/c++/16/functional /usr/include/c++/16/bits/std_function.h \
+ /usr/include/c++/16/unordered_map \
+ /usr/include/c++/16/bits/unordered_map.h \
+ /usr/include/c++/16/bits/hashtable.h \
+ /usr/include/c++/16/bits/hashtable_policy.h \
+ /usr/include/c++/16/bits/enable_special_members.h \
+ /usr/include/c++/16/bits/node_handle.h /usr/include/c++/16/mutex \
  /usr/include/c++/16/bits/chrono.h /usr/include/c++/16/ratio \
  /usr/include/c++/16/ctime /usr/include/c++/16/bits/parse_numbers.h \
  /usr/include/c++/16/bits/std_mutex.h \
@@ -248,7 +249,6 @@ CMakeFiles/detector.dir/main.cpp.o: \
  /usr/include/opencv5/opencv2/dnn.hpp \
  /usr/include/opencv5/opencv2/dnn/dnn.hpp \
  /usr/include/opencv5/opencv2/core/async.hpp /usr/include/c++/16/chrono \
- /usr/include/opencv5/opencv2/imgproc.hpp \
  /usr/include/opencv5/opencv2/dnn/version.hpp \
  /usr/include/opencv5/opencv2/dnn/dict.hpp /usr/include/c++/16/map \
  /usr/include/c++/16/bits/stl_tree.h /usr/include/c++/16/bits/stl_map.h \
@@ -271,11 +271,6 @@ CMakeFiles/detector.dir/main.cpp.o: \
  /usr/include/c++/16/bits/stl_multiset.h \
  /usr/include/opencv5/opencv2/flann/all_indices.h \
  /usr/include/opencv5/opencv2/flann/kdtree_index.h \
- /usr/include/c++/16/random /usr/include/c++/16/bits/random.h \
- /usr/include/c++/16/x86_64-pc-linux-gnu/bits/opt_random.h \
- /usr/include/c++/16/bits/random.tcc /usr/include/c++/16/numeric \
- /usr/include/c++/16/bits/stl_numeric.h \
- /usr/include/c++/16/pstl/glue_numeric_defs.h \
  /usr/include/opencv5/opencv2/flann/dynamic_bitset.h \
  /usr/include/opencv5/opencv2/flann/dist.h \
  /usr/include/opencv5/opencv2/flann/heap.h \
@@ -296,19 +291,16 @@ CMakeFiles/detector.dir/main.cpp.o: \
  /usr/include/libintl.h /usr/include/c++/16/bits/codecvt.h \
  /usr/include/c++/16/bits/locale_facets_nonio.tcc \
  /usr/include/c++/16/bits/locale_conv.h \
- /usr/include/c++/16/bits/quoted_string.h \
+ /usr/include/c++/16/bits/quoted_string.h /usr/include/c++/16/math.h \
  /usr/include/opencv5/opencv2/flann/autotuned_index.h \
  /usr/include/opencv5/opencv2/flann/ground_truth.h \
  /usr/include/opencv5/opencv2/flann/index_testing.h \
  /usr/include/opencv5/opencv2/flann/timer.h \
  /usr/include/opencv5/opencv2/flann/sampling.h \
- /usr/include/opencv5/opencv2/geometry.hpp \
- /usr/include/opencv5/opencv2/geometry/2d.hpp \
- /usr/include/opencv5/opencv2/geometry/3d.hpp \
- /usr/include/opencv5/opencv2/geometry/segment.hpp \
  /usr/include/opencv5/opencv2/highgui.hpp \
  /usr/include/opencv5/opencv2/imgcodecs.hpp \
  /usr/include/opencv5/opencv2/videoio.hpp \
+ /usr/include/opencv5/opencv2/imgproc.hpp \
  /usr/include/opencv5/opencv2/objdetect.hpp \
  /usr/include/opencv5/opencv2/objdetect/aruco_detector.hpp \
  /usr/include/opencv5/opencv2/objdetect/aruco_dictionary.hpp \

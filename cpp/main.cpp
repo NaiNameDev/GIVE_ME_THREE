@@ -5,6 +5,8 @@
 #include <vector>
 #include <string>
 
+#define OUT_OF_BOUNDS 8
+
 using namespace cv;
 using namespace cv::dnn;
 
@@ -15,7 +17,7 @@ struct Meta {
     std::vector<float> std_ = {0.229f,0.224f,0.225f};
 };
 
-static Meta loadMeta(const std::string& path) {
+Meta loadMeta(const std::string& path) {
     Meta m;
     std::ifstream f(path);
     if (!f.is_open()) return m;
@@ -46,11 +48,12 @@ int main(int argc, char** argv) {
     std::string yunet_path = "models/face_detection_yunet_2023mar.onnx";
 
     Meta meta = loadMeta(meta_path);
-    std::cout << "Classes:"; for(auto&c:meta.classes) std::cout<<" "<<c;
+    std::cout << "Classes:";
+	for(auto& c : meta.classes) std::cout<<" "<<c;
     std::cout << " | input=" << meta.img_size << "x" << meta.img_size << "\n";
 
     Ptr<FaceDetectorYN> detector = FaceDetectorYN::create(
-        yunet_path, "", Size(320,320), 0.9f, 0.3f, 5000);
+        yunet_path, "", Size(320, 320), 0.9f, 0.3f, 5000);
     if (detector.empty()) {
         std::cerr << "YuNet model not found: " << yunet_path << "\n";
         return -1;
@@ -76,19 +79,23 @@ int main(int argc, char** argv) {
             int h = (int)faces.at<float>(i,3);
             Rect f(x, y, w, h);
 
-            Rect safe = f & Rect(0,0,frame.cols,frame.rows);
-            if (safe.width<=8 || safe.height<=8) continue;
+            Rect safe = f & Rect(0, 0, frame.cols, frame.rows);
+            if (safe.width <= OUT_OF_BOUNDS || safe.height <= OUT_OF_BOUNDS) continue;
 
             Mat roi = frame(safe);
 
-            Mat roi_f; roi.convertTo(roi_f, CV_32F, 1.0/255.0);
+            Mat roi_f;
+			roi.convertTo(roi_f, CV_32F, 1.0/255.0);
             cvtColor(roi_f, roi_f, COLOR_BGR2RGB);
             resize(roi_f, roi_f, Size(meta.img_size, meta.img_size));
-            std::vector<Mat> ch(3); split(roi_f, ch);
-            for(int c = 0; c < 3; c++) {
-				ch[c] = (ch[c] - meta.mean[c]) / meta.std[c];
+            std::vector<Mat> ch(3);
+			split(roi_f, ch);
+            
+			for(int c = 0; c < 3; c++) {
+				ch[c] = (ch[c] - meta.mean[c]) / meta.std_[c];
 			}
-            Mat norm; merge(ch,norm);
+            Mat norm;
+			merge(ch, norm);
             Mat blob = blobFromImage(norm, 1.0, Size(meta.img_size,meta.img_size),
                                      Scalar(), false, false, CV_32F);
             net.setInput(blob);
@@ -105,15 +112,16 @@ int main(int argc, char** argv) {
 			int base;
 			Size ts = getTextSize(txt, FONT_HERSHEY_SIMPLEX, 0.8, 2, &base);
             
-			Point org(safe.x, std::max(safe.y-6, ts.height+4));
-            rectangle(frame, Rect(org.x, org.y-ts.height-4, ts.width+6, ts.height+8), Scalar(0,0,0), FILLED);
+			Point org(safe.x, std::max(safe.y - 6, ts.height + 4));
+            rectangle(frame, Rect(org.x, org.y - ts.height - 4, ts.width + 6, ts.height + 8), Scalar(0,0,0), FILLED);
             putText(frame, txt, org, FONT_HERSHEY_SIMPLEX, 0.8, Scalar(0,255,0), 2);
 
             if (recording) {
                 if(!rec_writer.isOpened())
                     rec_writer.open("demo/roi.avi", VideoWriter::fourcc('M','J','P','G'),
                                     20, Size(meta.img_size,meta.img_size));
-                Mat rs; resize(roi, rs, Size(meta.img_size,meta.img_size));
+                Mat rs; 
+				resize(roi, rs, Size(meta.img_size,meta.img_size));
                 if(rec_writer.isOpened()) rec_writer.write(rs);
             }
         }
